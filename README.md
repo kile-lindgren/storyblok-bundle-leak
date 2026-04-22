@@ -95,9 +95,6 @@ All chosen to survive minification.
 - **Bridge script-id** — `storyblok-javascript-bridge` (id assigned to the injected `<script>`). Independent confirmation.
 - **ProseMirror** — `ProseMirror` (TipTap class names like `ProseMirror-hideselection`).
 - **Schema+NodeType** — both `Schema` and `NodeType` substrings present anywhere in the chunks. ProseMirror schema co-presence.
-
-`loadBridge` and `sb-js-client` columns were removed: their literals get mangled / tree-shaken.
-
 ### How to interpret a row
 
 | Pattern | Meaning |
@@ -152,8 +149,3 @@ storyblok-bundle-leak-mvp/
   results/
     run-<timestamp>.md
 ```
-
-## Out of scope
-
-- Turbopack only (the Next 16 default). For a Webpack pass, change the `build` script to `next build --webpack` and re-run.
-- Next 16 only.

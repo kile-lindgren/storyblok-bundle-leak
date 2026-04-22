@@ -1,0 +1,40 @@
+{
+  "name": "storyblok-bundle-leak-mvp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimum reproduction: does @storyblok/react/rsc leak bridge/TipTap into client bundles?",
+  "scripts": {
+    "build": "next build",
+    "measure": "node scripts/measure.mjs",
+    "test": "pnpm build && pnpm measure",
+    "clean": "rimraf .next"
+  },
+  "dependencies": {
+    "@storyblok/react": "6.1.2",
+    "storyblok-js-client": "7.3.0",
+    "@tiptap/pm": "^3.22.2",
+    "next": "16.0.10",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@storyblok/js": "5.1.2",
+      "@storyblok/richtext": "4.1.2"
+    }
+  },
+  "devDependencies": {
+    "@tiptap/core": "^3.22.2",
+    "@types/node": "^22",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "rimraf": "^5",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3"
+  },
+  "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319"
+}
